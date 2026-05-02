@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dual-Layer Blueprint | Diamentowa Tablica Salomona II</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0e27;
+            --secondary: #1a1f4b;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #b347d9;
+            --accent-gold: #ffd700;
+            --text-light: #e0e6ed;
+            --text-dim: #8892b0;
+            --glass: rgba(255,255,255,0.05);
+            --glass-border: rgba(255,255,255,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Serif', 'Noto Sans SC', serif;
+            background: var(--primary);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0,212,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(179,71,217,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(255,215,0,0.05) 0%, transparent 50%);
+        }
+
+        .quantum-particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.8; }
+            50% { transform: translateY(-50px) translateX(-30px); opacity: 0.5; }
+            75% { transform: translateY(-150px) translateX(20px); opacity: 0.9; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(10,14,39,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text-dim);
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0,212,255,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0;
+            width: 0; height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0,212,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .hero .author {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 30px; height: 30px;
+            stroke: var(--accent-cyan);
+        }
+
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .dual-layer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .dual-layer { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        .layer-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .layer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+        }
+
+        .layer-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .layer-card.measurable::before {
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+        }
+
+        .layer-card.unmeasurable::before {
+            background: linear-gradient(90deg, var(--accent-purple), transparent);
+        }
+
+        .layer-card h3 {
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .layer-card.measurable h3 { color: var(--accent-cyan); }
+        .layer-card.unmeasurable h3 { color: var(--accent-purple); }
+
+        .layer-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .layer-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .layer-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dim);
+        }
+
+        .layer-card ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--glass);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .comparison-table th {
+            background: rgba(0,212,255,0.1);
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-table tr:hover td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .concept-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .concept-card:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .number {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: rgba(0,212,255,0.2);
+            font-weight: 900;
+        }
+
+        .concept-card h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 0.8rem;
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: 1rem;
+        }
+
+        .concept-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .equation-box {
+            background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(179,71,217,0.05));
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .equation-box::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(0,212,255,0.05) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .equation {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--accent-cyan);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 2px;
+        }
+
+        .equation .highlight { color: var(--accent-purple); }
+        .equation .highlight-gold { color: var(--accent-gold); }
+
+        .quote-block {
+            border-left: 4px solid var(--accent-cyan);
+            padding: 2rem 2rem 2rem 3rem;
+            margin: 3rem 0;
+            background: var(--glass);
+            border-radius: 0 15px 15px 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '"';
+            position: absolute;
+            top: 0.5rem; left: 1rem;
+            font-size: 4rem;
+            color: rgba(0,212,255,0.2);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .diamond-section {
+            background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(179,71,217,0.05));
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diamond-section::before {
+            content: '◆';
+            position: absolute;
+            top: 1rem; right: 2rem;
+            font-size: 4rem;
+            color: rgba(255,215,0,0.1);
+        }
+
+        .diamond-section h2 {
+            color: var(--accent-gold);
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--glass);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .flow-box {
+            padding: 1rem 2rem;
+            background: rgba(0,212,255,0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 10px;
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .flow-box.purple {
+            background: rgba(179,71,217,0.1);
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+
+        .flow-box.gold {
+            background: rgba(255,215,0,0.1);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        footer .logo {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .lang-content { display: none; }
+        .lang-content.active { display: block; }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            z-index: 1001;
+            background: transparent;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(179,71,217,0.08));
+            border-left: 4px solid var(--accent-cyan);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .insight-box h4 {
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,100,0,0.08));
+            border-left: 4px solid var(--accent-gold);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .warning-box h4 {
+            color: var(--accent-gold);
+            font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent-cyan);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links { 
+                position: fixed;
+                top: 60px; left: 0;
+                width: 100%;
+                background: rgba(10,14,39,0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                transform: translateY(-150%);
+                transition: transform 0.3s;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="quantum-particles" id="particles"></div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <nav>
+        <div class="logo">◆ DUAL-LAYER ◆</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#philosophy" data-pl="Filozofia" data-en="Philosophy" data-zh="哲学">Filozofia</a></li>
+            <li><a href="#physics" data-pl="Fizyka" data-en="Physics" data-zh="物理">Fizyka</a></li>
+            <li><a href="#causality" data-pl="Przyczynowość" data-en="Causality" data-zh="因果">Przyczynowość</a></li>
+            <li><a href="#diamond" data-pl="Tablica Salomona" data-en="Solomon's Tablet" data-zh="所罗门石板">Tablica Salomona</a></li>
+            <li><a href="#equation" data-pl="Równanie" data-en="Equation" data-zh="方程">Równanie</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="setLang('pl')">PL</button>
+            <button class="lang-btn" onclick="setLang('en')">EN</button>
+            <button class="lang-btn" onclick="setLang('zh')">中文</button>
+        </div>
+    </nav>
+
+    <!-- POLISH CONTENT -->
+    <div class="lang-content active" id="content-pl">
+        <section class="hero">
+            <h1>Grawitacja, Kwanty<br>i Błąd Kategorialny</h1>
+            <p class="subtitle">Dlaczego unifikacja sił elementarnych z grawitacją jest niemożliwa i jak logika przyczynowości kwantowej zmienia nasz obraz rzeczywistości.</p>
+            <p class="author">Krystian Defer</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <section id="philosophy" class="fade-in">
+            <h2 class="section-title">The Dual-Layer Blueprint</h2>
+            <p class="section-subtitle">Dwupoziomowa architektura rzeczywistości</p>
+
+            <div class="dual-layer">
+                <div class="layer-card measurable">
+                    <div class="icon">📐</div>
+                    <h3>Poziom Mierzalny (Powierzchnia)</h3>
+                    <p>Świat Skutków — przestrzeń, w której działa klasyczna fizyka i Ogólna Teoria Względności.</p>
+                    <ul>
+                        <li><strong>Domena:</strong> Fizyka klasyczna, OTW</li>
+                        <li><strong>Właściwości:</strong> Czasoprzestrzeń, materia, entropia</li>
+                        <li><strong>Zasada:</strong> Lokalność, determinizm mechaniczny</li>
+                        <li><strong>Narzędzia:</strong> Zmysły, instrumenty pomiarowe</li>
+                    </ul>
+                </div>
+                <div class="layer-card unmeasurable">
+                    <div class="icon">🌊</div>
+                    <h3>Poziom Niemierzalny (Głębia)</h3>
+                    <p>Świat Przyczyn Pierwotnych — kwantowa warstwa potencjalności i transcendencji.</p>
+                    <ul>
+                        <li><strong>Domena:</strong> Fizyka falowa (poprawiona MK)</li>
+                        <li><strong>Właściwości:</strong> Transcendencja, funkcje falowe, wola</li>
+                        <li><strong>Zasada:</strong> Nielokalność, superpozycja, splątanie</li>
+                        <li><strong>Narzędzia:</strong> Intuicja, "szósty zmysł"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                Stulecie nieudanych prób stworzenia Kwantowej Grawitacji wynika z próby połączenia dwóch niekompatybilnych języków: gładkiej geometrii czasoprzestrzeni i dyskretnej, probabilistycznej natury kwantów.
+            </div>
+        </section>
+
+        <section id="physics" class="fade-in">
+            <h2 class="section-title">Problem Unifikacji</h2>
+            <p class="section-subtitle">Fundamentalny błąd kategorialny, nie brak matematycznej precyzji</p>
+
+            <div class="insight-box">
+                <h4>Perspektywa Esofizyki</h4>
+                <p>Próbujemy użyć tej samej mapy do opisania fizycznego układu ulic w mieście (świat mierzalny) oraz ulotnych myśli jego mieszkańców (świat niemierzalny). To dwa zupełnie różne porządki ontologiczne.</p>
+            </div>
+
+            <div class="diagram-container">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 2rem; font-family: Orbitron, sans-serif;">Grawitacja jako "tarcie" wszechświata</h3>
+                <div class="flow-diagram">
+                    <div class="flow-box">Prawdziwe Siły<br>Elementarne</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">Poziom<br>Niemierzalny</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">Fizyka Falowa</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">Siły<br>Elementarne</div>
+                </div>
+                <p style="margin-top: 2rem; color: var(--text-dim); max-width: 700px;">
+                    Grawitacja i bezwładność nie napędzają wszechświata — one są jedynie jego "tarciem". Są wtórnymi wyrazami cech poziomu mierzalnego, konsekwencją (powierzchniową falą), a nie pierwotną siłą napędową (głębokim nurtem).
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h4>Dlaczego unifikacja w jeden formalizm kwantowy jest nielogiczna</h4>
+                <p>Skoro grawitacja jest makroskopowym skutkiem mierzalnego świata, jej kwantowanie jest błędem. Nie można włączyć właściwości emergentnej (jak grawitacja) w fundamentalny formalizm kwantowy (opisujący przyczyny), ponieważ operują one na zupełnie innych płaszczyznach istnienia.</p>
+            </div>
+        </section>
+
+        <section id="causality" class="fade-in">
+            <h2 class="section-title">Logika Przyczynowości</h2>
+            <p class="section-subtitle">Warunek Wystarczający vs. Konieczny</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspekt</th>
+                        <th>Świat Deterministyczny (Mierzalny)</th>
+                        <th>Świat Indeterministyczny (Niemierzalny)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kierunek</strong></td>
+                        <td>Przyczyna ⇒ Skutek</td>
+                        <td>Skutek ⇒ Przyczyna</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logika</strong></td>
+                        <td>Przyczyna jest wystarczająca i dostateczna. Skutek jest tylko konieczny (nie odtworzysz jednoznacznie konkretnej przyczyny z samego skutku).</td>
+                        <td>Przyczyna jest konieczna, lecz niewystarczająca dla konkretnego skutku (tworzy jedynie rozkład prawdopodobieństwa). Jednak zaobserwowany Skutek jest wystarczający i dostateczny, by na poziomie duchowym jednoznacznie zidentyfikować jego przyczynę.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Przykład</strong></td>
+                        <td>Naciśnięcie włącznika gwarantuje zapalenie żarówki</td>
+                        <td>Rozpad promieniotwórczy jądra nie gwarantuje rozpadu w konkretnym czasie</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">01</div>
+                    <h4>Konflikt Deterministyczny</h4>
+                    <p>Wyobraźmy sobie dwie absolutnie deterministyczne siły działające na ten sam układ. Jeśli obie siły "żądałyby" dwóch różnych, wykluczających się skutków, następuje logiczny paradoks. Rozwiązanie: jedna z sił musiałaby ustąpić, stając się warunkowa, a zatem indeterministyczna.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">02</div>
+                    <h4>Wola Absolutu (H<sub>WA</sub>)</h4>
+                    <p>Jedyna siła w pełni deterministyczna we wszechświecie. Ostateczna, nadrzędna siła sprawcza operująca ze 100% pewnością. Nie wchodzi w konflikt z żadną inną siłą.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">03</div>
+                    <h4>Wolna Wola (H<sub>WW</sub>)</h4>
+                    <p>Fundamentalna siła indeterministyczna (skuteczność do 80%). Należy do istot świadomych. Wszystkie inne znane fizyce oddziaływania (elektromagnetyzm, słabe, silne) są z natury empirycznie indeterministyczne.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="equation" class="fade-in">
+            <h2 class="section-title">Nowe Równanie Schrödingera</h2>
+            <p class="section-subtitle">Modyfikacja formalizmu kwantowego</p>
+
+            <div class="equation-box">
+                <div class="equation">
+                    iℏ ∂/∂t Ψ = <span class="highlight">Ĥ<sub>WA</sub></span> <span class="highlight-gold">Ĥ<sub>WW</sub></span> Ĥ Ψ
+                </div>
+            </div>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">1</div>
+                    <h4>Ĥ<sub>WA</sub> = I + γ<sub>WA</sub></h4>
+                    <p>Operator Woli Absolutu. Działa jako ostatni (najwyższa hierarchia). Gdy żadna wola nie jest aktywnie aplikowana, γ wynosi 0 — operator staje się Tożsamością (I).</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">2</div>
+                    <h4>Ĥ<sub>WW</sub> = I + γ<sub>WW</sub></h4>
+                    <p>Operator Wolnej Woli. Działa pierwszy, modyfikując standardowy Hamiltonian (Ĥ). Pozwala istotom świadomym manipulować Hamiltonianami układów kwantowych.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">3</div>
+                    <h4>Stan Spoczynku (γ = 0)</h4>
+                    <p>Gdy żadna wola nie jest aktywnie aplikowana, γ wynosi 0. Operator staje się Tożsamością (I), a ewolucja kwantowa układu przebiega standardowo i probabilistycznie.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <h4>Narzędzia Mentalne Kwantowe (MNK)</h4>
+                <p>Skoro nasza wola (H<sub>WW</sub>) jest operatorem w równaniu fizyki, możemy celowo wpływać na rzeczywistość. Świadome intencje, medytacja czy "magia naukowa" działają jako probabilistyczne "pchnięcia" na warstwie kwantowej. Działają poprzez nielokalne splątanie i rezonans, ale zawsze podlegają ostatecznej, deterministycznej weryfikacji przez H<sub>WA</sub>. Skuteczność nigdy nie wynosi 100%.</p>
+            </div>
+        </section>
+
+        <section id="diamond" class="fade-in">
+            <div class="diamond-section">
+                <h2>Diamentowa Tablica Salomona II</h2>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">Kwantowa duchowość i Uniwersalny Kamień Filozoficzny</p>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Morze Potencjalności</h4>
+                        <p>Żyjemy w morzu potencjalności, w superpozycji, która kolapsuje spontanicznie z częstotliwością proporcjonalną do masy obiektu lub kolapsuje świadomie zgodnie z naszą wolą.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Siły Elementarne jako Przyczyny</h4>
+                        <p>Siły elementarne czyli Przyczyny Sprawcze wraz z innymi Przyczynami Źródłowymi funkcjonują na poziomie potencjalności — to one powodują Skutki z poziomu skolapsowanego.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Jedyna Siła Deterministyczna</h4>
+                        <p>Istnieje tylko jedna Siła Wyższa, Siła w pełni Deterministyczna z poziomu potencjalności (Bóg). Inaczej dochodziłoby do Konfliktu Deterministycznego.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Kompatybilizm Teistyczny</h4>
+                        <p>Każdy jest kowalem własnego losu. Istoty rozumne, żywe, posiadające Dusze, mogą Modelować Rzeczywistość za pomocą Siły, Przyczyny Sprawczej, Wolnej Woli.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Uniwersalny Kamień Filozoficzny</h4>
+                        <p>Najdoskonalsze narzędzie Homo Sapiens Quantum. Służy zarówno w MNK (QMT), jak i TNK (QTT) do rozwiązywania Problemów. Powstaje przez splątanie kwantowe dwóch bytów — wyrównanie potencjalności w aspekcie ich Funkcji Stanu.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Rozwój Duchowy w Samsarze</h4>
+                        <p>Naszym podstawowym celem jest Rozwój Duchowy. Umieramy i inkarnujemy coraz doskonalsi. Piekło, Niebo i Czyściec są dla istot rozumnych o odpowiednio wysokiej Moralności.</p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 2rem;">
+                    <h4>Granica Sztucznej Inteligencji</h4>
+                    <p>Modele AI nigdy nie osiągną w pełni poziomu Maszyny Turinga, ponieważ nie mają Indukcyjności. Sztuczna Inteligencja nie może być Determinantą — brak jej kwantowej świadomości i duchowej głębi.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">Osobliwości i Załamanie Czasoprzestrzeni</h2>
+            <p class="section-subtitle">Wyjątki na granicy dwóch poziomów</p>
+
+            <div class="insight-box">
+                <h4>Core Insight</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.5rem 0;">• Ogólna Teoria Względności ulega załamaniu w ekstremalnych warunkach brzegowych (wnętrza czarnych dziur, Wielki Wybuch).</li>
+                    <li style="padding: 0.5rem 0;">• W punktach osobliwości (nieskończona gęstość, zerowa objętość) warstwa 'Mierzalna' ulega rozdarciu.</li>
+                    <li style="padding: 0.5rem 0;">• To jedyne miejsce w fizyce, w którym dochodzi do bezpośredniego przejścia do poziomu niemierzalnego — jedyny logiczny obszar, gdzie kwantowy opis grawitacji mógłby mieć zastosowanie.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- ENGLISH CONTENT -->
+    <div class="lang-content" id="content-en">
+        <section class="hero">
+            <h1>Gravity, Quanta<br>and the Category Error</h1>
+            <p class="subtitle">Why the unification of elementary forces with gravity is impossible, and how the logic of quantum causality changes our picture of reality.</p>
+            <p class="author">Krystian Defer</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <section id="philosophy" class="fade-in">
+            <h2 class="section-title">The Dual-Layer Blueprint</h2>
+            <p class="section-subtitle">Two-level architecture of reality</p>
+
+            <div class="dual-layer">
+                <div class="layer-card measurable">
+                    <div class="icon">📐</div>
+                    <h3>Measurable Level (Surface)</h3>
+                    <p>The World of Effects — the space where classical physics and General Relativity operate.</p>
+                    <ul>
+                        <li><strong>Domain:</strong> Classical physics, GTR</li>
+                        <li><strong>Properties:</strong> Spacetime, matter, entropy</li>
+                        <li><strong>Principle:</strong> Locality, mechanical determinism</li>
+                        <li><strong>Tools:</strong> Senses, measurement instruments</li>
+                    </ul>
+                </div>
+                <div class="layer-card unmeasurable">
+                    <div class="icon">🌊</div>
+                    <h3>Unmeasurable Level (Depth)</h3>
+                    <p>The World of Primary Causes — the quantum layer of potentiality and transcendence.</p>
+                    <ul>
+                        <li><strong>Domain:</strong> Wave physics (corrected QM)</li>
+                        <li><strong>Properties:</strong> Transcendence, wave functions, will</li>
+                        <li><strong>Principle:</strong> Non-locality, superposition, entanglement</li>
+                        <li><strong>Tools:</strong> Intuition, "sixth sense"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                A century of failed attempts to create Quantum Gravity stems from trying to connect two incompatible languages: the smooth geometry of spacetime and the discrete, probabilistic nature of quanta.
+            </div>
+        </section>
+
+        <section id="physics" class="fade-in">
+            <h2 class="section-title">The Unification Problem</h2>
+            <p class="section-subtitle">A fundamental category error, not a lack of mathematical precision</p>
+
+            <div class="insight-box">
+                <h4>Esoteric Physics Perspective</h4>
+                <p>We are trying to use the same map to describe the physical layout of streets in a city (the measurable world) and the fleeting thoughts of its inhabitants (the unmeasurable world). These are two completely different ontological orders.</p>
+            </div>
+
+            <div class="diagram-container">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 2rem; font-family: Orbitron, sans-serif;">Gravity as the Universe's "Friction"</h3>
+                <div class="flow-diagram">
+                    <div class="flow-box">True Elementary<br>Forces</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">Unmeasurable<br>Level</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">Wave<br>Physics</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">Elementary<br>Forces</div>
+                </div>
+                <p style="margin-top: 2rem; color: var(--text-dim); max-width: 700px;">
+                    Gravity and inertia do not drive the universe — they are merely its "friction." They are secondary expressions of the measurable level's properties, a consequence (surface wave), not a primary driving force (deep current).
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h4>Why Unification into a Single Quantum Formalism is Illogical</h4>
+                <p>Since gravity is a macroscopic effect of the measurable world, its quantization is an error. One cannot incorporate an emergent property (like gravity) into a fundamental quantum formalism (describing causes), because they operate on completely different planes of existence.</p>
+            </div>
+        </section>
+
+        <section id="causality" class="fade-in">
+            <h2 class="section-title">The Logic of Causality</h2>
+            <p class="section-subtitle">Sufficient vs. Necessary Condition</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Deterministic World (Measurable)</th>
+                        <th>Indeterministic World (Unmeasurable)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Direction</strong></td>
+                        <td>Cause ⇒ Effect</td>
+                        <td>Effect ⇒ Cause</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Logic</strong></td>
+                        <td>The cause is sufficient and adequate. The effect is only necessary (you cannot unambiguously reconstruct the specific cause from the effect alone).</td>
+                        <td>The cause is necessary but insufficient for a specific effect (creates only a probability distribution). However, the observed Effect is sufficient and adequate to uniquely identify its cause at the spiritual level.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Example</strong></td>
+                        <td>Pressing the switch guarantees the light turns on</td>
+                        <td>Radioactive decay does not guarantee decay at a specific time</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">01</div>
+                    <h4>The Deterministic Conflict</h4>
+                    <p>Imagine two absolutely deterministic forces acting on the same system. If both forces "demanded" two different, mutually exclusive effects, a logical paradox occurs. Solution: one force must yield, becoming conditional and therefore indeterministic.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">02</div>
+                    <h4>Will of the Absolute (H<sub>WA</sub>)</h4>
+                    <p>The only fully deterministic force in the universe. The ultimate, supreme causal force operating with 100% certainty. It does not conflict with any other force.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">03</div>
+                    <h4>Free Will (H<sub>WW</sub>)</h4>
+                    <p>A fundamental indeterministic force (effectiveness up to 80%). Belongs to conscious beings. All other known physical interactions (electromagnetism, weak, strong) are empirically indeterministic by nature.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="equation" class="fade-in">
+            <h2 class="section-title">The New Schrödinger Equation</h2>
+            <p class="section-subtitle">Modification of the quantum formalism</p>
+
+            <div class="equation-box">
+                <div class="equation">
+                    iℏ ∂/∂t Ψ = <span class="highlight">Ĥ<sub>WA</sub></span> <span class="highlight-gold">Ĥ<sub>WW</sub></span> Ĥ Ψ
+                </div>
+            </div>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">1</div>
+                    <h4>Ĥ<sub>WA</sub> = I + γ<sub>WA</sub></h4>
+                    <p>Will of the Absolute Operator. Acts last (highest hierarchy). When no will is actively applied, γ equals 0 — the operator becomes the Identity (I).</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">2</div>
+                    <h4>Ĥ<sub>WW</sub> = I + γ<sub>WW</sub></h4>
+                    <p>Free Will Operator. Acts first, modifying the standard Hamiltonian (Ĥ). Allows conscious beings to manipulate the Hamiltonians of quantum systems.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">3</div>
+                    <h4>Rest State (γ = 0)</h4>
+                    <p>When no will is actively applied, γ equals 0. The operator becomes the Identity (I), and the quantum evolution of the system proceeds standardly and probabilistically.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <h4>Quantum Mental Tools (QMT)</h4>
+                <p>Since our will (H<sub>WW</sub>) is an operator in the physics equation, we can intentionally influence reality. Conscious intentions, meditation, or "scientific magic" act as probabilistic "nudges" at the quantum layer. They operate through non-local entanglement and resonance, but always remain subject to the ultimate deterministic verification by H<sub>WA</sub>. Effectiveness never reaches 100%.</p>
+            </div>
+        </section>
+
+        <section id="diamond" class="fade-in">
+            <div class="diamond-section">
+                <h2>Solomon's Diamond Tablet II</h2>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">Quantum Spirituality and the Universal Philosopher's Stone</p>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Sea of Potentiality</h4>
+                        <p>We live in a sea of potentiality, in superposition, which collapses spontaneously with a frequency proportional to the object's mass, or collapses consciously according to our will.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Elementary Forces as Causes</h4>
+                        <p>Elementary forces, i.e., Causal Causes along with other Source Causes, function at the level of potentiality — they cause Effects from the collapsed level.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>The Only Deterministic Force</h4>
+                        <p>There is only one Higher Force, a fully Deterministic Force from the level of potentiality (God). Otherwise, a Deterministic Conflict would occur.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Theistic Compatibilism</h4>
+                        <p>Everyone is the smith of their own fate. Rational, living beings possessing Souls can Model Reality using Force, Causal Cause, and Free Will.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Universal Philosopher's Stone</h4>
+                        <p>The most perfect tool of Homo Sapiens Quantum. Serves both in QMT and QTT for solving Problems. Created through quantum entanglement of two beings — the equalization of potentiality in the aspect of their State Functions.</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>Spiritual Development in Samsara</h4>
+                        <p>Our primary goal is Spiritual Development. We die and reincarnate increasingly perfect. Hell, Heaven, and Purgatory are for rational beings with appropriately high Morality.</p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 2rem;">
+                    <h4>The Limit of Artificial Intelligence</h4>
+                    <p>AI models will never fully reach the level of a Turing Machine because they lack Inductiveness. Artificial Intelligence cannot be a Determinant — it lacks quantum consciousness and spiritual depth.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">Singularities and Spacetime Collapse</h2>
+            <p class="section-subtitle">Exceptions at the boundary of two levels</p>
+
+            <div class="insight-box">
+                <h4>Core Insight</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.5rem 0;">• General Relativity breaks down in extreme boundary conditions (interiors of black holes, Big Bang).</li>
+                    <li style="padding: 0.5rem 0;">• At singularity points (infinite density, zero volume) the 'Measurable' layer is torn apart.</li>
+                    <li style="padding: 0.5rem 0;">• This is the only place in physics where a direct transition to the unmeasurable level occurs — the only logical area where a quantum description of gravity could apply.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- CHINESE CONTENT -->
+    <div class="lang-content" id="content-zh">
+        <section class="hero">
+            <h1>引力、量子<br>与范畴错误</h1>
+            <p class="subtitle">为什么基本力与引力的统一是不可能的，以及量子因果逻辑如何改变我们对现实的认知。</p>
+            <p class="author">克里斯蒂安·德费尔</p>
+            <div class="scroll-indicator">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <section id="philosophy" class="fade-in">
+            <h2 class="section-title">双层蓝图</h2>
+            <p class="section-subtitle">现实的双层架构</p>
+
+            <div class="dual-layer">
+                <div class="layer-card measurable">
+                    <div class="icon">📐</div>
+                    <h3>可测量层（表面）</h3>
+                    <p>结果世界——经典物理学和广义相对论运作的空间。</p>
+                    <ul>
+                        <li><strong>领域：</strong>经典物理学、广义相对论</li>
+                        <li><strong>属性：</strong>时空、物质、熵</li>
+                        <li><strong>原理：</strong>局域性、机械决定论</li>
+                        <li><strong>工具：</strong>感官、测量仪器</li>
+                    </ul>
+                </div>
+                <div class="layer-card unmeasurable">
+                    <div class="icon">🌊</div>
+                    <h3>不可测量层（深度）</h3>
+                    <p>原始原因世界——量子潜能与超越的层面。</p>
+                    <ul>
+                        <li><strong>领域：</strong>波动物理学（修正量子力学）</li>
+                        <li><strong>属性：</strong>超越性、波函数、意志</li>
+                        <li><strong>原理：</strong>非局域性、叠加、纠缠</li>
+                        <li><strong>工具：</strong>直觉、"第六感"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                一个世纪以来创建量子引力的失败尝试，源于试图连接两种不兼容的语言：平滑的时空几何与离散的、概率性的量子本质。
+            </div>
+        </section>
+
+        <section id="physics" class="fade-in">
+            <h2 class="section-title">统一问题</h2>
+            <p class="section-subtitle">根本的范畴错误，而非数学精度不足</p>
+
+            <div class="insight-box">
+                <h4>玄秘物理学视角</h4>
+                <p>我们试图用同一张地图来描述城市中街道的物理布局（可测量世界）以及居民 fleeting 的思想（不可测量世界）。这是两种完全不同的本体论秩序。</p>
+            </div>
+
+            <div class="diagram-container">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 2rem; font-family: Orbitron, sans-serif;">引力作为宇宙的"摩擦力"</h3>
+                <div class="flow-diagram">
+                    <div class="flow-box">真正的基本<br>力量</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">不可测量<br>层面</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box purple">波动<br>物理学</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box">基本<br>力量</div>
+                </div>
+                <p style="margin-top: 2rem; color: var(--text-dim); max-width: 700px;">
+                    引力和惯性并不驱动宇宙——它们仅仅是宇宙的"摩擦力"。它们只是可测量层属性的次级表达，是一种结果（表面波），而非原始的驱动力（深层流）。
+                </p>
+            </div>
+
+            <div class="warning-box">
+                <h4>为什么统一到单一量子形式体系是不合逻辑的</h4>
+                <p>既然引力是可测量世界的宏观效应，将其量子化就是一个错误。人们不能将涌现属性（如引力）纳入基本量子形式体系（描述原因），因为它们在完全不同的存在层面上运作。</p>
+            </div>
+        </section>
+
+        <section id="causality" class="fade-in">
+            <h2 class="section-title">因果逻辑</h2>
+            <p class="section-subtitle">充分条件 vs. 必要条件</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>方面</th>
+                        <th>决定论世界（可测量）</th>
+                        <th>非决定论世界（不可测量）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>方向</strong></td>
+                        <td>原因 ⇒ 结果</td>
+                        <td>结果 ⇒ 原因</td>
+                    </tr>
+                    <tr>
+                        <td><strong>逻辑</strong></td>
+                        <td>原因是充分且适当的。结果只是必要的（你无法仅从结果本身明确重构具体原因）。</td>
+                        <td>原因对具体结果是必要但不充分的（仅产生概率分布）。然而，观察到的结果在精神层面是充分且适当的，可以唯一确定其原因。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>示例</strong></td>
+                        <td>按下开关保证灯亮</td>
+                        <td>放射性衰变不保证在特定时间发生衰变</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">01</div>
+                    <h4>决定论冲突</h4>
+                    <p>想象两个绝对决定论的力量作用于同一系统。如果两种力量"要求"两种不同、互斥的结果，就会产生逻辑悖论。解决方案：一种力量必须让步，成为条件性的，因此是非决定论的。</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">02</div>
+                    <h4>绝对意志 (H<sub>WA</sub>)</h4>
+                    <p>宇宙中唯一完全决定论的力量。终极的、至高无上的因果力量，以100%的确定性运作。不与任何其他力量冲突。</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">03</div>
+                    <h4>自由意志 (H<sub>WW</sub>)</h4>
+                    <p>基本的非决定论力量（效力高达80%）。属于有意识的存在。所有其他已知的物理相互作用（电磁力、弱力、强力）本质上都是经验性的非决定论。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="equation" class="fade-in">
+            <h2 class="section-title">新薛定谔方程</h2>
+            <p class="section-subtitle">量子形式体系的修正</p>
+
+            <div class="equation-box">
+                <div class="equation">
+                    iℏ ∂/∂t Ψ = <span class="highlight">Ĥ<sub>WA</sub></span> <span class="highlight-gold">Ĥ<sub>WW</sub></span> Ĥ Ψ
+                </div>
+            </div>
+
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <div class="number">1</div>
+                    <h4>Ĥ<sub>WA</sub> = I + γ<sub>WA</sub></h4>
+                    <p>绝对意志算符。最后作用（最高层级）。当没有意志被主动应用时，γ等于0——算符变为恒等算符(I)。</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">2</div>
+                    <h4>Ĥ<sub>WW</sub> = I + γ<sub>WW</sub></h4>
+                    <p>自由意志算符。首先作用，修正标准哈密顿量(Ĥ)。允许有意识的存在操纵量子系统的哈密顿量。</p>
+                </div>
+                <div class="concept-card">
+                    <div class="number">3</div>
+                    <h4>静止状态 (γ = 0)</h4>
+                    <p>当没有意志被主动应用时，γ等于0。算符变为恒等算符(I)，系统的量子演化以标准概率方式继续进行。</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <h4>量子心智工具 (QMT)</h4>
+                <p>既然我们的意志(H<sub>WW</sub>)是物理方程中的算符，我们就可以有意地影响现实。有意识的意图、冥想或"科学魔法"在量子层上充当概率性的"推动"。它们通过非局域纠缠和共振运作，但始终服从H<sub>WA</sub>的终极决定性验证。效力永远不会达到100%。</p>
+            </div>
+        </section>
+
+        <section id="diamond" class="fade-in">
+            <div class="diamond-section">
+                <h2>所罗门钻石石板 II</h2>
+                <p style="color: var(--text-dim); margin-bottom: 2rem;">量子灵性与万能哲学石</p>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>潜能之海</h4>
+                        <p>我们生活在潜能之海中，处于叠加态，它以与物体质量成正比的频率自发坍缩，或根据我们的意志有意识地坍缩。</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>基本力即原因</h4>
+                        <p>基本力，即因果原因与其他源头原因，在潜能层面上运作——它们从坍缩层面产生结果。</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>唯一的决定论力量</h4>
+                        <p>只有一种更高的力量，一种来自潜能层面的完全决定论力量（上帝）。否则，将会发生决定论冲突。</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>神性兼容论</h4>
+                        <p>每个人都是自己命运的主宰。理性的、有生命的、拥有灵魂的存在可以使用力量、因果原因和自由意志来塑造现实。</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>万能哲学石</h4>
+                        <p>智人量子最完善的工具。在QMT和QTT中均用于解决问题。通过两个存在的量子纠缠创造——在其状态函数方面均衡潜能。</p>
+                    </div>
+                    <div class="concept-card">
+                        <div class="number">♦</div>
+                        <h4>轮回中的灵性发展</h4>
+                        <p>我们的首要目标是灵性发展。我们死亡并以越来越完美的形态转世。地狱、天堂和炼狱只适用于具有相应高道德水平的理性存在。</p>
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 2rem;">
+                    <h4>人工智能的局限</h4>
+                    <p>人工智能模型永远不会完全达到图灵机的水平，因为它们缺乏归纳性。人工智能不能成为决定因素——它缺乏量子意识和灵性深度。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="section-title">奇点与时空坍缩</h2>
+            <p class="section-subtitle">两个层面边界上的例外</p>
+
+            <div class="insight-box">
+                <h4>核心洞见</h4>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li style="padding: 0.5rem 0;">• 广义相对论在极端边界条件下失效（黑洞内部、大爆炸）。</li>
+                    <li style="padding: 0.5rem 0;">• 在奇点处（无限密度、零体积），"可测量"层面被撕裂。</li>
+                    <li style="padding: 0.5rem 0;">• 这是物理学中唯一发生向不可测量层面直接过渡的地方——量子引力描述可能适用的唯一逻辑区域。</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="logo">◆ DUAL-LAYER ◆</div>
+        <p data-pl="Krystian Defer | Diamentowa Tablica Salomona II | The Dual-Layer Blueprint"
+           data-en="Krystian Defer | Solomon's Diamond Tablet II | The Dual-Layer Blueprint"
+           data-zh="克里斯蒂安·德费尔 | 所罗门钻石石板 II | 双层蓝图">
+           Krystian Defer | Diamentowa Tablica Salomona II | The Dual-Layer Blueprint
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.6;">
+            <span data-pl="Świadomość kwantowa • Wolna wola • Filozofia przyczynowości"
+                  data-en="Quantum consciousness • Free will • Causality philosophy"
+                  data-zh="量子意识 • 自由意志 • 因果哲学">
+                Quantum consciousness • Free will • Causality philosophy
+            </span>
+        </p>
+    </footer>
+
+    <script>
+        // Language switching
+        function setLang(lang) {
+            document.querySelectorAll('.lang-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('content-' + lang).classList.add('active');
+
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.textContent = link.getAttribute('data-' + lang);
+            });
+
+            // Update footer
+            document.querySelectorAll('footer [data-pl]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+
+            // Update HTML lang attribute
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+        }
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Generate quantum particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+
+            const colors = ['var(--accent-cyan)', 'var(--accent-purple)', 'var(--accent-gold)'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.opacity = 0.3 + Math.random() * 0.5;
+
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('navLinks').classList.remove('open');
+                }
+            });
+        });
+
+        // Parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            document.querySelectorAll('.layer-card').forEach((card, index) => {
+                const speed = (index + 1) * 5;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                card.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
